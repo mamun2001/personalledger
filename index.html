@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="logo.png">
     <title>Personal Ledger</title>
     <style>
         * {
@@ -687,6 +688,16 @@
         .btn-login:active {
             transform: translateY(0);
         }
+
+        .title-group img {
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+        }
+
+        .login-card img {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            padding: 5px;
+        }
     </style>
 </head>
 
@@ -694,7 +705,9 @@
 
     <div id="loginOverlay" style="display:none;">
         <div class="login-card">
-            <span class="login-logo">💰</span>
+            <div style="margin-bottom: 20px;">
+                <img src="logo.png" alt="Logo" style="width: 120px; height: auto; border-radius: 50%;">
+            </div>
             <div class="modal-title">Personal Ledger</div>
             <p class="modal-subtext">Please enter your details to access your ledger.</p>
 
@@ -717,7 +730,13 @@
     <div class="page">
         <div class="header">
             <div class="title-group">
-                <span class="title">Personal Ledger</span>
+                <div class="title-group" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="logo.png" alt="Personal Ledger Logo" style="height: 40px; width: auto;">
+                    <div>
+                        <span class="title" style="display: block;">Personal Ledger</span>
+                        <div id="userWelcome" style="font-size: 11px; color: #888;"></div>
+                    </div>
+                </div>
                 <div id="userWelcome" style="font-size: 12px; color: #888; margin-top: 2px;"></div>
             </div>
             <div class="header-right">
@@ -873,13 +892,23 @@
                     document.getElementById('loginOverlay').style.display = 'flex';
                     return;
                 }
+
                 const d = await res.json();
                 transactions = d.transactions || [];
                 payments = d.payments || [];
+
+                // Add this block to restore the welcome message on refresh
+                if (d.fullname) {
+                    const welcomeElem = document.getElementById('userWelcome');
+                    if (welcomeElem) {
+                        welcomeElem.textContent = `Welcome, ${d.fullname}`;
+                    }
+                }
+
                 document.getElementById('loginOverlay').style.display = 'none';
                 render();
             } catch (e) {
-                console.error(e);
+                console.error("Load error:", e);
             }
         }
 

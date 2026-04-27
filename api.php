@@ -80,7 +80,7 @@ if ($method === 'GET' && $path === 'data') {
         $p['date'] = $p['payment_date'];
     }
 
-    echo json_encode(["transactions" => $txs, "payments" => $pays]);
+    echo json_encode(["transactions" => $txs, "payments" => $pays, "fullname" => $_SESSION['fullname'] ?? 'User']);
 }
 
 // 2. SAVE OR UPDATE TRANSACTION
